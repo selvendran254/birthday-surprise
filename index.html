@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#05030a" />
+  <title>🎂 Happy Birthday!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="app-bg"></div>
+    <canvas id="aurora-canvas"></canvas>
+    <div class="bg-floaters" id="bg-floaters"></div>
+    <canvas id="particle-canvas"></canvas>
+    <canvas id="fx-canvas"></canvas>
+
+    <div class="loader-screen" id="loader">
+      <div class="loader-ring"></div>
+      <p class="loader-title">Birthday Magic</p>
+      <p class="loader-sub">A surprise awaits…</p>
+    </div>
+
+    <div class="top-ui">
+      <div class="step-bar-wrap">
+        <div class="step-bar"><div class="step-fill" id="step-fill"></div></div>
+        <span class="step-label" id="step-label">1 / 14</span>
+      </div>
+    </div>
+
+    <button type="button" class="music-btn" id="musicBtn" aria-label="Music">🔇</button>
+    <audio id="bgMusic" loop preload="auto">
+      <source src="music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- 1 Cinematic -->
+    <section class="screen" data-screen="cinematic">
+      <span class="screen-tag">✦ Premium Surprise</span>
+      <div class="cine-scene">
+        <div class="cine-glow"></div>
+        <div class="cine-logo">🎬</div>
+      </div>
+      <div class="cine-line"></div>
+      <h1>A Special Surprise<br />for <span class="name-glow name-target">Friend</span></h1>
+      <p class="sub">Crafted with love by <strong class="from-target">Your Best Friend</strong> — your ride-or-die.</p>
+      <button type="button" class="btn" id="btn-enter">Enter the Experience ✨</button>
+    </section>
+
+    <!-- 2 Countdown -->
+    <section class="screen" data-screen="countdown">
+      <span class="screen-tag">Get Ready</span>
+      <p class="sub">Something epic is coming…</p>
+      <div class="count-ring">
+        <svg viewBox="0 0 160 160" width="160" height="160">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ff2d87" />
+              <stop offset="50%" stop-color="#00f5ff" />
+              <stop offset="100%" stop-color="#ffd700" />
+            </linearGradient>
+          </defs>
+          <circle cx="80" cy="80" r="70" />
+          <circle class="progress-ring" id="count-ring-progress" cx="80" cy="80" r="70" />
+        </svg>
+        <div class="count-num" id="count-display">3</div>
+      </div>
+    </section>
+
+    <!-- 3 Gift -->
+    <section class="screen" data-screen="gift">
+      <span class="screen-tag">Level 1</span>
+      <h2>🎁 Shake the Gift Box</h2>
+      <p class="sub">Tap shake — lid flies off!</p>
+      <div class="gift-box" id="gift-box">
+        <div class="gift-sparkles">
+          <span>✨</span><span>⭐</span><span>💫</span>
+        </div>
+        <div class="gift-lid"></div>
+        <div class="gift-body">🎁</div>
+      </div>
+      <button type="button" class="btn" id="btn-shake-gift">SHAKE IT! 💥</button>
+    </section>
+
+    <!-- 4 Envelope -->
+    <section class="screen" data-screen="envelope">
+      <span class="screen-tag">Level 2</span>
+      <h2>💌 Open the Letter</h2>
+      <p class="sub">Break the wax seal — tap envelope</p>
+      <div class="envelope-wrap" id="envelope-wrap">
+        <div class="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal">💙</div>
+          <div class="envelope-letter">
+            Dear <span class="name-target">Friend</span>,<br /><br />
+            Your best friend built something incredible. Keep going…
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-skip-envelope">Skip →</button>
+    </section>
+
+    <!-- 5 Balloons -->
+    <section class="screen" data-screen="balloons">
+      <span class="screen-tag">Level 3</span>
+      <h2>🎈 Pop Every Balloon!</h2>
+      <p class="sub">3 pops = next level unlocked</p>
+      <div class="balloon-row" id="balloon-row">
+        <div class="balloon" data-i="0"></div>
+        <div class="balloon" data-i="1"></div>
+        <div class="balloon" data-i="2"></div>
+      </div>
+      <p class="sub" id="balloon-status">0 / 3 popped</p>
+    </section>
+
+    <!-- 6 Scratch -->
+    <section class="screen" data-screen="scratch">
+      <span class="screen-tag">Level 4</span>
+      <h2>✨ Scratch to Reveal</h2>
+      <p class="sub">Rub the golden layer with your finger</p>
+      <div class="scratch-wrap glass-panel">
+        <div class="scratch-prize" id="scratch-prize-text">🎉 Secret!</div>
+        <canvas class="scratch-canvas" id="scratch-canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- 7 Flip -->
+    <section class="screen" data-screen="flip">
+      <span class="screen-tag">Level 5</span>
+      <h2>🃏 Magic Birthday Card</h2>
+      <p class="sub">Tap to flip in 3D</p>
+      <div class="card-3d-scene">
+        <div class="card-3d" id="card-3d">
+          <div class="card-face card-front">🎂</div>
+          <div class="card-face card-back" id="card-back-text">Happy Birthday!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Slot -->
+    <section class="screen" data-screen="slot">
+      <span class="screen-tag">Level 6</span>
+      <h2>🎰 Jackpot Slot</h2>
+      <div class="slot-machine glass-panel">
+        <div class="slot-reels">
+          <div class="slot-reel" id="slot-r1"><div class="slot-reel-inner" id="reel1"></div></div>
+          <div class="slot-reel" id="slot-r2"><div class="slot-reel-inner" id="reel2"></div></div>
+          <div class="slot-reel" id="slot-r3"><div class="slot-reel-inner" id="reel3"></div></div>
+        </div>
+        <button type="button" class="btn" id="btn-spin-slot">SPIN FOR JACKPOT! 🎰</button>
+        <p class="slot-win hidden" id="slot-result"></p>
+      </div>
+    </section>
+
+    <!-- 9 Wheel -->
+    <section class="screen" data-screen="wheel">
+      <span class="screen-tag">Level 7</span>
+      <h2>🎡 Prize Wheel</h2>
+      <div class="wheel-wrap">
+        <span class="wheel-pointer">▼</span>
+        <div class="wheel" id="wheel"></div>
+        <div class="wheel-hub">🎁</div>
+      </div>
+      <button type="button" class="btn" id="btn-spin-wheel">SPIN THE WHEEL</button>
+      <p class="fortune-reveal" id="wheel-result"></p>
+    </section>
+
+    <!-- 10 Wishes -->
+    <section class="screen" data-screen="wishes">
+      <span class="screen-tag">Heart Messages</span>
+      <h2>💌 Birthday Wishes</h2>
+      <div class="wish-carousel glass-panel">
+        <div class="wish-emoji" id="wish-emoji">🎂</div>
+        <p class="wish-type typing" id="wish-type"></p>
+      </div>
+      <button type="button" class="btn" id="btn-next-wish">Next Wish →</button>
+    </section>
+
+    <!-- 11 Fortune -->
+    <section class="screen" data-screen="fortune">
+      <span class="screen-tag">Lucky Break</span>
+      <h2>🥠 Fortune Cookies</h2>
+      <p class="sub">Crack 3 cookies — read your luck</p>
+      <div class="cookie-wrap">
+        <div class="cookie" id="cookie">🥠</div>
+      </div>
+      <p class="fortune-reveal" id="fortune-text">Tap the cookie!</p>
+      <p class="fortune-count" id="fortune-count">0 / 3</p>
+      <button type="button" class="btn hidden" id="btn-fortune-done">Best Friend Quiz →</button>
+    </section>
+
+    <!-- 12 Quiz -->
+    <section class="screen" data-screen="quiz">
+      <span class="screen-tag">Brain Test</span>
+      <h2>🧠 Best Friend Quiz</h2>
+      <p class="sub" id="quiz-progress">Question 1 / 3</p>
+      <div class="quiz-box">
+        <p class="quiz-q" id="quiz-q"></p>
+        <div class="quiz-opts" id="quiz-opts"></div>
+        <p class="fortune-reveal" id="quiz-result"></p>
+        <button type="button" class="btn hidden" id="btn-quiz-done">Our Story →</button>
+      </div>
+    </section>
+
+    <!-- 13 Timeline -->
+    <section class="screen" data-screen="timeline">
+      <span class="screen-tag">Memories</span>
+      <h2>📜 Friendship Timeline</h2>
+      <p class="sub"><span class="from-target">Your Best Friend</span> & <span class="name-target">Friend</span></p>
+      <div class="timeline" id="timeline"></div>
+      <button type="button" class="btn" id="btn-timeline-done">GRAND FINALE 🎉</button>
+    </section>
+
+    <!-- 14 Finale -->
+    <section class="screen" data-screen="finale">
+      <p class="finale-banner">HAPPY BIRTHDAY</p>
+      <div class="emoji-hero">🥳</div>
+      <h1><span class="name-glow name-target">Friend</span></h1>
+      <div class="letter-scroll" id="letter-body"></div>
+      <button type="button" class="btn" id="btn-replay">Experience Again 🔁</button>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

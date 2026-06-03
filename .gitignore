@@ -1,0 +1,8 @@
+.DS_Store
+*.log
+music.mp3
+voice.mp3
+photos/*.jpg
+photos/*.jpeg
+photos/*.png
+!photos/.gitkeep
